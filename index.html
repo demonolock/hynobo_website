@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hynobo - Handwriting to Text</title>
+    <meta name="description" content="Hynobo - Android app for converting handwritten notes to digital text using ML">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 4px;
+            border-radius: 25px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #fff;
+            color: #764ba2;
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 120px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            color: #764ba2;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Features */
+        .features {
+            background: #fff;
+            color: #1a1a2e;
+            padding: 100px 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #1a1a2e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Tech */
+        .tech {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .tech h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tech-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Phone mockup */
+        .phone-mockup {
+            max-width: 300px;
+            margin: 60px auto 0;
+            background: #1a1a2e;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+        }
+
+        .phone-screen {
+            background: #fff;
+            border-radius: 32px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .phone-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .handwriting-line {
+            height: 24px;
+            background: linear-gradient(90deg, #667eea 0%, transparent 70%);
+            border-radius: 4px;
+            opacity: 0.3;
+        }
+
+        .handwriting-line:nth-child(2) { width: 80%; }
+        .handwriting-line:nth-child(3) { width: 90%; }
+        .handwriting-line:nth-child(4) { width: 60%; }
+
+        .converted-text {
+            margin-top: auto;
+            background: #f5f5f5;
+            padding: 16px;
+            border-radius: 12px;
+            color: #1a1a2e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Hynobo</div>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Android App</div>
+            <h1 data-en="Handwriting to text<br>in seconds" data-ru="Рукопись в текст<br>за секунды">Handwriting to text<br>in seconds</h1>
+            <p data-en="Write by hand on your phone screen, and the app instantly recognizes and converts your notes to digital text" data-ru="Пишите от руки на экране телефона, а приложение мгновенно распознает и конвертирует ваши заметки в цифровой текст">Write by hand on your phone screen, and the app instantly recognizes and converts your notes to digital text</p>
+            <a href="#" class="cta-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.523 2H6.477C5.768 2 5.143 2.447 4.87 3.105L2.3 9.412c-.08.192-.12.397-.12.603V20c0 1.103.897 2 2 2h15.64c1.103 0 2-.897 2-2v-9.985c0-.206-.04-.41-.12-.603l-2.57-6.307A1.998 1.998 0 0017.523 2zM12 17.5c-2.206 0-4-1.794-4-4 0-1.103.897-2 2-2h4c1.103 0 2 .897 2 2 0 2.206-1.794 4-4 4z"/>
+                </svg>
+                <span data-en="Coming to Google Play" data-ru="Скоро в Google Play">Coming to Google Play</span>
+            </a>
+
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="phone-header" data-en="New note" data-ru="Новая заметка">New note</div>
+                    <div class="phone-content">
+                        <div class="handwriting-line"></div>
+                        <div class="handwriting-line"></div>
+                        <div class="handwriting-line"></div>
+                        <div class="handwriting-line"></div>
+                        <div class="converted-text" data-en="Hello! This is an example of recognized text from handwritten notes." data-ru="Привет! Это пример распознанного текста из рукописных заметок.">
+                            Hello! This is an example of recognized text from handwritten notes.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 data-en="Features" data-ru="Возможности">Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#9997;</div>
+                    <h3 data-en="ML Recognition" data-ru="ML распознавание">ML Recognition</h3>
+                    <p data-en="Accurate handwriting recognition powered by Google ML Kit Digital Ink" data-ru="Точное распознавание рукописного ввода с помощью Google ML Kit Digital Ink">Accurate handwriting recognition powered by Google ML Kit Digital Ink</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128209;</div>
+                    <h3 data-en="Multi-page Notebooks" data-ru="Многостраничные блокноты">Multi-page Notebooks</h3>
+                    <p data-en="Create notebooks with multiple pages to organize your notes" data-ru="Создавайте блокноты с несколькими страницами для организации заметок">Create notebooks with multiple pages to organize your notes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128274;</div>
+                    <h3 data-en="Local Storage" data-ru="Локальное хранение">Local Storage</h3>
+                    <p data-en="All data is stored locally on your device, never sent to servers" data-ru="Все данные хранятся локально на устройстве, без отправки на серверы">All data is stored locally on your device, never sent to servers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#127912;</div>
+                    <h3 data-en="Convenient Editor" data-ru="Удобный редактор">Convenient Editor</h3>
+                    <p data-en="Drawing tools: pen and eraser with stylus support" data-ru="Инструменты рисования: перо и ластик с поддержкой стилуса">Drawing tools: pen and eraser with stylus support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech">
+        <div class="container">
+            <h2 data-en="Technologies" data-ru="Технологии">Technologies</h2>
+            <div class="tech-badges">
+                <span class="tech-badge">Kotlin</span>
+                <span class="tech-badge">Jetpack Compose</span>
+                <span class="tech-badge">Material Design 3</span>
+                <span class="tech-badge">Google ML Kit</span>
+                <span class="tech-badge">Room Database</span>
+                <span class="tech-badge">MVVM Architecture</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p data-en="&copy; 2025 Hynobo. All rights reserved." data-ru="&copy; 2025 Hynobo. Все права защищены.">&copy; 2025 Hynobo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const translatableElements = document.querySelectorAll('[data-en]');
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            localStorage.setItem('hynobo-lang', lang);
+
+            langBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            translatableElements.forEach(el => {
+                el.innerHTML = el.dataset[lang];
+            });
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        // Check saved preference or browser language
+        const savedLang = localStorage.getItem('hynobo-lang');
+        const browserLang = navigator.language.startsWith('ru') ? 'ru' : 'en';
+        setLanguage(savedLang || browserLang);
+    </script>
+</body>
+</html>
