@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Hynobo</title>
+    <meta name="description" content="Hynobo Privacy Policy - We do not collect any personal data">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 24px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 4px;
+            border-radius: 25px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #fff;
+            color: #764ba2;
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: #fff;
+        }
+
+        .content {
+            background: #fff;
+            color: #1a1a2e;
+            border-radius: 24px;
+            padding: 48px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .content h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+
+        .last-updated {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .content h2 {
+            font-size: 22px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            color: #1a1a2e;
+        }
+
+        .content p {
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .content ul {
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .content li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #764ba2;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 32px 24px;
+            }
+            .content h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">Hynobo</a>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="/" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span data-en="Back to Home" data-ru="На главную">Back to Home</span>
+        </a>
+
+        <div class="content">
+            <h1 data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</h1>
+            <p class="last-updated" data-en="Last updated: January 13, 2025" data-ru="Последнее обновление: 13 января 2025">Last updated: January 13, 2025</p>
+
+            <div class="highlight-box">
+                <p data-en="Hynobo does not collect, store, or share any personal data. Your privacy is fully protected." data-ru="Hynobo не собирает, не хранит и не передает никакие персональные данные. Ваша конфиденциальность полностью защищена.">Hynobo does not collect, store, or share any personal data. Your privacy is fully protected.</p>
+            </div>
+
+            <h2 data-en="Data Collection" data-ru="Сбор данных">Data Collection</h2>
+            <p data-en="Hynobo does not collect any personal information. The app operates entirely offline and does not require an internet connection to function." data-ru="Hynobo не собирает никакой личной информации. Приложение работает полностью офлайн и не требует подключения к интернету для работы.">Hynobo does not collect any personal information. The app operates entirely offline and does not require an internet connection to function.</p>
+
+            <h2 data-en="Data Storage" data-ru="Хранение данных">Data Storage</h2>
+            <p data-en="All your notes and handwritten content are stored locally on your device only. We do not have access to your data, and it is never uploaded to any servers." data-ru="Все ваши заметки и рукописный контент хранятся только локально на вашем устройстве. Мы не имеем доступа к вашим данным, и они никогда не загружаются на какие-либо серверы.">All your notes and handwritten content are stored locally on your device only. We do not have access to your data, and it is never uploaded to any servers.</p>
+
+            <h2 data-en="Third-Party Services" data-ru="Сторонние сервисы">Third-Party Services</h2>
+            <p data-en="The app uses Google ML Kit for handwriting recognition. This processing happens entirely on your device - no data is sent to Google or any other third party." data-ru="Приложение использует Google ML Kit для распознавания рукописного текста. Эта обработка происходит полностью на вашем устройстве - никакие данные не отправляются в Google или другим третьим лицам.">The app uses Google ML Kit for handwriting recognition. This processing happens entirely on your device - no data is sent to Google or any other third party.</p>
+
+            <h2 data-en="What We Don't Do" data-ru="Чего мы не делаем">What We Don't Do</h2>
+            <ul>
+                <li data-en="We do not collect personal information" data-ru="Мы не собираем личную информацию">We do not collect personal information</li>
+                <li data-en="We do not track your location" data-ru="Мы не отслеживаем ваше местоположение">We do not track your location</li>
+                <li data-en="We do not use cookies or analytics" data-ru="Мы не используем файлы cookie или аналитику">We do not use cookies or analytics</li>
+                <li data-en="We do not share data with third parties" data-ru="Мы не передаем данные третьим лицам">We do not share data with third parties</li>
+                <li data-en="We do not display advertisements" data-ru="Мы не показываем рекламу">We do not display advertisements</li>
+            </ul>
+
+            <h2 data-en="Children's Privacy" data-ru="Конфиденциальность детей">Children's Privacy</h2>
+            <p data-en="Since we do not collect any data, the app is safe for users of all ages." data-ru="Поскольку мы не собираем никаких данных, приложение безопасно для пользователей всех возрастов.">Since we do not collect any data, the app is safe for users of all ages.</p>
+
+            <h2 data-en="Changes to This Policy" data-ru="Изменения в политике">Changes to This Policy</h2>
+            <p data-en="We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date." data-ru="Мы можем время от времени обновлять эту Политику конфиденциальности. Любые изменения будут опубликованы на этой странице с обновленной датой редакции.">We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+
+            <h2 data-en="Contact Us" data-ru="Свяжитесь с нами">Contact Us</h2>
+            <p data-en="If you have any questions about this Privacy Policy, please contact us at:" data-ru="Если у вас есть вопросы об этой Политике конфиденциальности, свяжитесь с нами:">If you have any questions about this Privacy Policy, please contact us at:</p>
+            <p><strong>hynobo.app@gmail.com</strong></p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-en="&copy; 2025 Hynobo. All rights reserved." data-ru="&copy; 2025 Hynobo. Все права защищены.">&copy; 2025 Hynobo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const translatableElements = document.querySelectorAll('[data-en]');
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            localStorage.setItem('hynobo-lang', lang);
+
+            langBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            translatableElements.forEach(el => {
+                el.innerHTML = el.dataset[lang];
+            });
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        const savedLang = localStorage.getItem('hynobo-lang');
+        const browserLang = navigator.language.startsWith('ru') ? 'ru' : 'en';
+        setLanguage(savedLang || browserLang);
+    </script>
+</body>
+</html>
